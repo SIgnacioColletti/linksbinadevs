@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BinaDevs - Links</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;900&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00ff88;
+            --secondary: #00d4ff;
+            --accent: #ff00ff;
+            --bg-dark: #0a0e27;
+            --bg-card: rgba(20, 25, 50, 0.6);
+            --text: #ffffff;
+            --text-muted: #a0a8c0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--bg-dark);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 50%, rgba(0, 255, 136, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 20%, rgba(255, 0, 255, 0.1) 0%, transparent 50%);
+            z-index: 0;
+            animation: bgShift 15s ease infinite;
+        }
+
+        @keyframes bgShift {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            33% {
+                transform: translate(-20px, 20px) scale(1.05);
+            }
+
+            66% {
+                transform: translate(20px, -20px) scale(0.95);
+            }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: var(--primary);
+            border-radius: 50%;
+            opacity: 0.3;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle:nth-child(1) {
+            left: 10%;
+            top: 20%;
+            animation: float 8s infinite;
+        }
+
+        .particle:nth-child(2) {
+            left: 80%;
+            top: 40%;
+            animation: float 10s infinite 2s;
+        }
+
+        .particle:nth-child(3) {
+            left: 30%;
+            top: 70%;
+            animation: float 12s infinite 4s;
+        }
+
+        .particle:nth-child(4) {
+            left: 70%;
+            top: 15%;
+            animation: float 9s infinite 1s;
+        }
+
+        .particle:nth-child(5) {
+            left: 50%;
+            top: 85%;
+            animation: float 11s infinite 3s;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) translateX(0);
+            }
+
+            33% {
+                transform: translateY(-30px) translateX(20px);
+            }
+
+            66% {
+                transform: translateY(30px) translateX(-20px);
+            }
+        }
+
+        .container {
+            max-width: 480px;
+            width: 100%;
+            position: relative;
+            z-index: 10;
+            animation: slideUp 0.8s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Profile section */
+        .profile {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeIn 1s ease 0.3s backwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            color: var(--bg-dark);
+            box-shadow:
+                0 10px 40px rgba(0, 255, 136, 0.3),
+                0 0 60px rgba(0, 212, 255, 0.2);
+            position: relative;
+            animation: logoGlow 3s ease infinite;
+        }
+
+        @keyframes logoGlow {
+
+            0%,
+            100% {
+                box-shadow: 0 10px 40px rgba(0, 255, 136, 0.3), 0 0 60px rgba(0, 212, 255, 0.2);
+            }
+
+            50% {
+                box-shadow: 0 10px 50px rgba(0, 255, 136, 0.5), 0 0 80px rgba(0, 212, 255, 0.4);
+            }
+        }
+
+        .logo::before {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent));
+            border-radius: 30px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .logo:hover::before {
+            opacity: 0.5;
+            filter: blur(10px);
+        }
+
+        .brand-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 32px;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+        }
+
+        .tagline {
+            color: var(--text-muted);
+            font-size: 14px;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+
+        /* Links section */
+        .links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .link-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 20px 24px;
+            text-decoration: none;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideIn 0.6s ease backwards;
+        }
+
+        .link-card:nth-child(1) {
+            animation-delay: 0.4s;
+        }
+
+        .link-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+
+        .link-card:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .link-card:hover::before {
+            left: 100%;
+        }
+
+        .link-card::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            opacity: 0;
+            transition: opacity 0.4s;
+            border-radius: 16px;
+            z-index: -1;
+        }
+
+        .link-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            border-color: var(--primary);
+            box-shadow:
+                0 20px 40px rgba(0, 255, 136, 0.2),
+                0 0 30px rgba(0, 212, 255, 0.15);
+        }
+
+        .link-card:hover::after {
+            opacity: 0.1;
+        }
+
+        .link-card:active {
+            transform: translateY(-2px) scale(0.98);
+        }
+
+        .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            flex-shrink: 0;
+            transition: transform 0.4s;
+        }
+
+        .link-card:hover .icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .website .icon {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .instagram .icon {
+            background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+        }
+
+        .whatsapp .icon {
+            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+        }
+
+        .link-content {
+            flex: 1;
+        }
+
+        .link-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 4px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .link-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .arrow {
+            font-size: 20px;
+            opacity: 0.6;
+            transition: all 0.4s;
+        }
+
+        .link-card:hover .arrow {
+            opacity: 1;
+            transform: translateX(5px);
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            animation: fadeIn 1s ease 0.8s backwards;
+        }
+
+        .footer p {
+            font-size: 12px;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 10px;
+            }
+
+            .brand-name {
+                font-size: 28px;
+            }
+
+            .link-card {
+                padding: 18px 20px;
+            }
+
+            .icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+
+            .link-title {
+                font-size: 16px;
+            }
+
+            .link-subtitle {
+                font-size: 12px;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .profile {
+                margin-bottom: 30px;
+            }
+
+            .logo {
+                width: 80px;
+                height: 80px;
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating particles -->
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+    <div class="particle"></div>
+
+    <div class="container">
+        <!-- Profile Section -->
+        <div class="profile">
+            <div class="logo">BD</div>
+            <h1 class="brand-name">BINADEVS</h1>
+            <p class="tagline">Desarrollo & Soluciones Tech</p>
+        </div>
+
+        <!-- Links Section -->
+        <div class="links">
+            <!-- Website -->
+            <a href="https://binadevs.com" class="link-card website" target="_blank" rel="noopener noreferrer">
+                <div class="icon">🌐</div>
+                <div class="link-content">
+                    <div class="link-title">Sitio Web</div>
+                    <div class="link-subtitle">binadevs.com</div>
+                </div>
+                <div class="arrow">→</div>
+            </a>
+
+            <!-- Instagram -->
+            <a href="https://instagram.com/binadevs" class="link-card instagram" target="_blank"
+                rel="noopener noreferrer">
+                <div class="icon">📷</div>
+                <div class="link-content">
+                    <div class="link-title">Instagram</div>
+                    <div class="link-subtitle">@binadevs</div>
+                </div>
+                <div class="arrow">→</div>
+            </a>
+
+            <!-- WhatsApp -->
+            <a href="https://wa.me/5491164864343" class="link-card whatsapp" target="_blank" rel="noopener noreferrer">
+                <div class="icon">💬</div>
+                <div class="link-content">
+                    <div class="link-title">WhatsApp</div>
+                    <div class="link-subtitle">+54 9 11 6486 4343</div>
+                </div>
+                <div class="arrow">→</div>
+            </a>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>© 2025 BinaDevs. Todos los derechos reservados.</p>
+        </div>
+    </div>
+</body>
+
+</html>
